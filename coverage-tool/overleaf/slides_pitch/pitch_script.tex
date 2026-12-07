@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+
+\input{generated/numbers.tex}
+\input{pitch.tex}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\slide}[3]{\subsection*{Slide #1: #2}\csname pitch@#3\endcsname\par}
+
+\title{Research Update 3: speaker script}
+\author{AUTHOR NAME}
+\date{}
+
+\begin{document}
+\maketitle
+About eight minutes in total. The script is the same text that appears as notes beside each slide in \texttt{main.tex}.
+
+\slide{1}{Title}{one}
+\slide{2}{The ask, and the short answer}{two}
+\slide{3}{Update 2 recap: the gap is human judgement}{three}
+\slide{4}{Research questions}{four}
+\slide{5}{The matcher ladder}{five}
+\slide{6}{Gold set from the aliases, five alias types}{six}
+\slide{7}{Thresholds without leakage}{seven}
+\slide{8}{RQ1: pair-level agreement}{eight}
+\slide{9}{RQ2: share of the gap closed}{nine}
+\slide{10}{B2 official runs}{ten}
+\slide{11}{Pilot: test cases covered per requirement}{eleven}
+\slide{12}{RQ3: what BERT cannot fix}{twelve}
+\slide{13}{Ablation of the best matcher}{thirteen}
+\slide{14}{Limitations}{fourteen}
+\slide{15}{Next steps, and the decision we ask for}{fifteen}
+\end{document}

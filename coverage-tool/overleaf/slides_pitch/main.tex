@@ -1,0 +1,27 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pgfpages}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{note page}[plain]
+\setbeameroption{show notes on second screen=right}
+
+\input{generated/numbers.tex}
+\input{pitch.tex}
+
+% Each frame calls \pitchnote{key}; here it attaches the script written in pitch.tex.
+\newcommand{\pitchnote}[1]{\note{\csname pitch@#1\endcsname}}
+
+\title{Research Update 3}
+\subtitle{Semantic Node-Name Matching for Test-Graph Coverage}
+\author{AUTHOR NAME}
+\institute{Prepared for Prof.\ Nan Niu}
+\date{}
+
+\begin{document}
+\input{frames.tex}
+\end{document}

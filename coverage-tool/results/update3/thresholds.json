@@ -1,0 +1,124 @@
+{
+  "bert-mean": {
+    "loro_max_f1": 0.8571,
+    "loro_mean_f1": 0.4916,
+    "loro_min_f1": 0.1463,
+    "loro_sd_f1": 0.2267,
+    "loro_thresholds": [
+      0.55,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "pilot_f1": 0.4928,
+    "threshold": 0.8
+  },
+  "context": {
+    "alpha": 0.5,
+    "loro_max_f1": 0.9,
+    "loro_mean_f1": 0.6781,
+    "loro_min_f1": 0.2424,
+    "loro_sd_f1": 0.1919,
+    "loro_thresholds": [
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+    ],
+    "pilot_f1": 0.6738,
+    "threshold": 0.45
+  },
+  "cross": {
+    "loro_max_f1": 0.9412,
+    "loro_mean_f1": 0.6576,
+    "loro_min_f1": 0.2581,
+    "loro_sd_f1": 0.2242,
+    "loro_thresholds": [
+      0.55,
+      0.55,
+      0.65,
+      0.55,
+      0.6,
+      0.6,
+      0.55,
+      0.55,
+      0.6,
+      0.55
+    ],
+    "pilot_f1": 0.7147,
+    "threshold": 0.55
+  },
+  "hybrid": {
+    "base": "cross",
+    "loro_max_f1": 1.0,
+    "loro_mean_f1": 0.6875,
+    "loro_min_f1": 0.2857,
+    "loro_sd_f1": 0.2608,
+    "loro_thresholds": [
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.75,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95
+    ],
+    "pilot_f1": 0.7516,
+    "threshold": 0.95
+  },
+  "sbert-mini": {
+    "loro_max_f1": 0.8889,
+    "loro_mean_f1": 0.6547,
+    "loro_min_f1": 0.25,
+    "loro_sd_f1": 0.1812,
+    "loro_thresholds": [
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+    ],
+    "pilot_f1": 0.6544,
+    "threshold": 0.45
+  },
+  "sbert-mpnet": {
+    "loro_max_f1": 0.9231,
+    "loro_mean_f1": 0.6291,
+    "loro_min_f1": 0.2353,
+    "loro_sd_f1": 0.197,
+    "loro_thresholds": [
+      0.4,
+      0.4,
+      0.5,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+    ],
+    "pilot_f1": 0.66,
+    "threshold": 0.4
+  }
+}

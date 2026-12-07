@@ -1,0 +1,32 @@
+spurious (FP, 55) & B12 & Cancel pressed & “Cancel” Button & 0.89 \\
+ & B16 & Open Page2 & previous page exists & 0.58 \\
+ & B20 & Back Button Pressed & Displaying the Last “current” Document & 0.28 \\
+\addlinespace
+alias contradicted (FP, 26) & B16 & Page2 Current (1 Previous Page) & Current Page = Previous Page & 0.89 \\
+ & B16 & click Back, two or more pages still remain & previous page exists & 0.68 \\
+ & B15 & Additional Info Shown & Release Date and Version Number & 0.30 \\
+\addlinespace
+lexical miss (FN, 26) & B7 & Forward Icon Feasible? & Forward or -{}-\textgreater{} & 0.49 \\
+ & B7 & Home Icon Feasible? & Home & 0.35 \\
+ & B2 & Fixed Browser Components & Fixed & 0.09 \\
+\addlinespace
+synonym (FN, 18) & B16 & click Back (previous page still remains) & Current Page = Previous Page & 0.64 \\
+ & B15 & Additional Info Shown & Other(s) & 0.30 \\
+ & B16 & No Previous Page (Back Disabled but Visible) & “Back” Button Disabled & 0.00 \\
+\addlinespace
+event\_word (FN, 12) & B16 & One Previous Page (Back Enabled) & “Back” Button Clickable & 0.55 \\
+ & B16 & One Previous Page (Back Enabled) & yes & 0.02 \\
+ & B16 & Two or More Previous Pages (Back Enabled) & yes & 0.00 \\
+\addlinespace
+context (FN, 7) & B23 & New Document Becomes Current & Document of the “Forward” Stack’s Top Displayed as “current” & 0.48 \\
+ & B19 & Page Displayed & Browser & 0.35 \\
+ & B12 & Main Window & Browser & 0.30 \\
+\addlinespace
+multi\_node (FN, 6) & B12 & Dialog Closes; Contents Remembered and Copied to Address Field & Closing Pop-up Window & 0.51 \\
+ & B7 & Back, Forward, Home, Reload Present? & Home & 0.38 \\
+ & B15 & name, CS 585 mention, release date, version \# shown & Name of Programmer & 0.29 \\
+\addlinespace
+override matched (FP, 3) & B15 & About Pop-up Window Closed & Pop-up Window & 0.70 \\
+ & B11 & the current page is cleared & Current Page & 0.67 \\
+ & B20 & Document Is Current & Displaying the Last “current” Document & 0.63 \\
+\addlinespace

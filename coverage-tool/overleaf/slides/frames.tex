@@ -1,0 +1,177 @@
+% Frames shared by slides/main.tex and slides_pitch/main.tex.
+% \pitchnote{key} is empty in the plain slides and attaches the speaker script in the pitch version.
+
+% ========== 1 title
+\begin{frame}
+  \titlepage
+  \pitchnote{one}
+\end{frame}
+
+% ========== 2 ask and answer
+\begin{frame}{The ask, and the short answer}
+  \begin{itemize}
+    \item Ask: try BERT-style semantic matching of node names
+    \item Seven matchers, thresholds chosen on pilot runs only
+    \item Sentence models close about half the test-case gap
+    \item Raw BERT does worse than the word rule
+    \item Context-dependent aliases and event words stay missed
+  \end{itemize}
+  \pitchnote{two}
+\end{frame}
+
+% ========== 3 recap
+\begin{frame}{Update 2 recap: the gap is human judgement}
+  \begin{itemize}
+    \item Strict covers \strictTCPilot{} of \TCtotalPilot{} test cases
+    \item Lenient covers \lenientTCPilot{} of \TCtotalPilot{}
+    \item Sparkles: \strictLfourPilot{} against \lenientLfourPilot{} of \LfourTotalPilot{}
+    \item Boxes alone close \strictBoxesGapTC{} of that gap
+    \item The \nAliases{} hand-written aliases close the rest
+  \end{itemize}
+  \pitchnote{three}
+\end{frame}
+
+% ========== 4 research questions
+\begin{frame}{Research questions}
+  \begin{description}
+    \item[RQ1] How well does each matcher recover human decisions?
+    \item[RQ2] How much of the strict-to-lenient gap closes at L1 to L4?
+    \item[RQ3] Where does it fail, and why?
+  \end{description}
+  \pitchnote{four}
+\end{frame}
+
+% ========== 5 matcher ladder
+\begin{frame}{The matcher ladder}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    M0 strict & Word rule of Update 2 \\
+    M1 lenient & Word rule, boxes, aliases (human ceiling) \\
+    M2 BERT mean & \texttt{bert-base-uncased}, mean pooling, cosine \\
+    M3 SBERT & MiniLM and MPNet sentence encoders, cosine \\
+    M4 cross-encoder & \texttt{stsb-roberta-base}, reads both labels \\
+    M5 hybrid & Word rule or best semantic model \\
+    M6 context & Label score mixed with neighbour score \\
+    \bottomrule
+  \end{tabular}
+  \pitchnote{five}
+\end{frame}
+
+% ========== 6 gold set
+\begin{frame}{Gold set from the aliases, five alias types}
+  \begin{itemize}
+    \item \nGoldPairs{} label pairs, gold = lenient decision
+    \item Synonym: \nAliasSynonym{}, event word: \nAliasEventWord{}
+    \item Multi-node: \nAliasMultiNode{}, context: \nAliasContext{}
+    \item Override (empty meaning): \nAliasOverride{}
+    \item Each type asks something different of a matcher
+  \end{itemize}
+  \pitchnote{six}
+\end{frame}
+
+% ========== 7 threshold protocol
+\begin{frame}{Thresholds without leakage}
+  \begin{itemize}
+    \item Sweep \sweepLow{} to \sweepHigh{} on the \nPilotRuns{} pilot runs only
+    \item Leave one requirement out, test on the held-out one
+    \item Freeze the best pilot threshold
+    \item Use it unchanged on the official B2 runs
+    \item Never edit aliases or gold to raise a score
+  \end{itemize}
+  \pitchnote{seven}
+\end{frame}
+
+% ========== 8 RQ1
+\begin{frame}{RQ1: pair-level agreement (F1, percent)}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Matcher & Pilot & Held-out req. & Official B2 & Thr. \\
+    \midrule
+    Strict & \strictPairFPilot{} & n/a & \strictPairFOff{} & n/a \\
+    BERT mean & \bertMeanPairFPilot{} & \bertMeanLoroF{} & \bertMeanPairFOff{} & \bertMeanThr{} \\
+    SBERT MiniLM & \sbertMiniPairFPilot{} & \sbertMiniLoroF{} & \sbertMiniPairFOff{} & \sbertMiniThr{} \\
+    SBERT MPNet & \sbertMpnetPairFPilot{} & \sbertMpnetLoroF{} & \sbertMpnetPairFOff{} & \sbertMpnetThr{} \\
+    Cross-encoder & \crossPairFPilot{} & \crossLoroF{} & \crossPairFOff{} & \crossThr{} \\
+    Hybrid & \hybridPairFPilot{} & \hybridLoroF{} & \hybridPairFOff{} & \hybridThr{} \\
+    Context & \contextPairFPilot{} & \contextLoroF{} & \contextPairFOff{} & \contextThr{} \\
+    \bottomrule
+  \end{tabular}
+  \pitchnote{eight}
+\end{frame}
+
+% ========== 9 RQ2
+\begin{frame}{RQ2: share of the gap closed (pilot)}
+  \centering
+  \includegraphics[width=0.82\textwidth]{generated/figures/gap_closed_levels.pdf}
+  \pitchnote{nine}
+\end{frame}
+
+% ========== 10 B2 official
+\begin{frame}{B2 official runs (held out)}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Config & L1 F1 & L2 F1 & Test cases & Sparkles \\
+    \midrule
+    Strict & \strictLoneFOff{} & \strictLtwoFOff{} & \strictTCOff{} of \TCtotalOff{} & \strictLfourOff{} of \LfourTotalOff{} \\
+    Strict + boxes & \strictBoxesLoneFOff{} & \strictBoxesLtwoFOff{} & \strictBoxesTCOff{} & \strictBoxesLfourOff{} \\
+    Lenient & \lenientLoneFOff{} & \lenientLtwoFOff{} & \lenientTCOff{} & \lenientLfourOff{} \\
+    Cross-encoder + boxes & \crossBoxesLoneFOff{} & \crossBoxesLtwoFOff{} & \crossBoxesTCOff{} & \crossBoxesLfourOff{} \\
+    SBERT MPNet + boxes & \sbertMpnetBoxesLoneFOff{} & \sbertMpnetBoxesLtwoFOff{} & \sbertMpnetBoxesTCOff{} & \sbertMpnetBoxesLfourOff{} \\
+    Context + boxes & \contextBoxesLoneFOff{} & \contextBoxesLtwoFOff{} & \contextBoxesTCOff{} & \contextBoxesLfourOff{} \\
+    \bottomrule
+  \end{tabular}
+  \pitchnote{ten}
+\end{frame}
+
+% ========== 11 pilot heatmap
+\begin{frame}{Pilot: test cases covered per requirement}
+  \centering
+  \includegraphics[width=0.78\textwidth]{generated/figures/per_requirement_heatmap.pdf}
+  \pitchnote{eleven}
+\end{frame}
+
+% ========== 12 RQ3
+\begin{frame}{RQ3: what BERT cannot fix}
+  \centering
+  \includegraphics[width=0.72\textwidth]{generated/figures/alias_type_recall.pdf}
+  \pitchnote{twelve}
+\end{frame}
+
+% ========== 13 ablation
+\begin{frame}{Ablation of the best matcher: \bestMatcherName}
+  \begin{itemize}
+    \item Pair F1: \ablContextPairF\%; no guards: \ablContextNoguardsPairF\%
+    \item Test cases: \ablContextTC{}; no event words: \ablContextNoeventsTC{}
+    \item Multi mode: pair F1 \ablContextMultiPairF\%
+    \item Hungarian: pair F1 \ablContextHungarianPairF\%, test cases \ablContextHungarianTC{}
+    \item Boxes change nothing on pilot graphs
+  \end{itemize}
+  \pitchnote{thirteen}
+\end{frame}
+
+% ========== 14 limitations
+\begin{frame}{Limitations}
+  \begin{itemize}
+    \item Three runs per requirement, one official requirement
+    \item One annotator wrote gold and aliases
+    \item Gold is the lenient reading itself
+    \item Pair scores only: no graph-level alignment
+    \item Slides and report not compiled by us
+  \end{itemize}
+  \pitchnote{fourteen}
+\end{frame}
+
+% ========== 15 next steps
+\begin{frame}{Next steps, and the decision we ask for}
+  \begin{itemize}
+    \item Graph-level alignment, such as similarity flooding
+    \item Second annotator and Cohen's kappa
+    \item LLM judge as a ceiling
+    \item More official runs beyond B2
+    \item Decision: which of these first?
+  \end{itemize}
+  \pitchnote{fifteen}
+\end{frame}

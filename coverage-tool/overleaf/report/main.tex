@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated/numbers.tex}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+\title{Research Update 3: Semantic Node-Name Matching for Test-Graph Coverage}
+\author{AUTHOR NAME\\[2pt]\small Prepared for Prof.\ Nan Niu}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Summary}
+
+In Update 2 we scored test graphs written by a language model against an answer set typed from the browser slides. We reported every score twice. In strict mode two labels match only when the word rule says so. In lenient mode we also read labelled boxes as nodes and apply \nAliases{} hand-reviewed aliases. On the \nPilotRuns{} pilot runs the choice mattered a great deal: strict mode covered \strictTCPilot{} of \TCtotalPilot{} test cases and lenient mode covered \lenientTCPilot{}.
+
+Prof.\ Niu asked us to try more advanced semantic matching, for example BERT similarity. We built a ladder of seven matchers, from raw BERT vectors up to a cross-encoder and a context-aware matcher. We chose every threshold on the pilot runs only and froze it before looking at the official B2 runs. The question for this update is how much of the strict-to-lenient gap such matchers close without any hand-written alias, and where they fail.
+
+Our findings, in short:
+\begin{itemize}
+  \item Raw BERT vectors do worse than the word rule. At its best threshold, plain BERT reaches a pair-level F1 of \bertMeanPairFPilot\% on the pilot runs, against \strictPairFPilot\% for strict. It lowers the test-case count instead of raising it.
+  \item Sentence-level models help. SBERT MPNet with boxes closes \sbertMpnetBoxesGapLone{} of the gap at L1 and \sbertMpnetBoxesGapLthree{} at L3, and covers \sbertMpnetBoxesTCPilot{} test cases (\sbertMpnetBoxesGapTC{} of the gap). The matcher with the best held-out score, \bestMatcherName{}, covers \bestTCPilot{}.
+  \item The price is precision. Pair-level precision falls from \strictPairPPilot\% (strict) to \contextPairPPilot\% (\bestMatcherName) because the models match labels that are related but not the same.
+  \item The hard cases stay hard. Recall on aliases that depend on the surrounding graph is \contextRecContext\% for \bestMatcherName{} and \crossRecContext\% for the cross-encoder, and no matcher finds an event word through an alias.
+  \item On the three official B2 runs the semantic matchers add nothing at L1 and sometimes lose ground, so we do not claim a gain there.
+\end{itemize}
+
+\section{Where Update 2 left off}
+
+The tool reads a generated graph (DOT plus a path list) and compares it with the answer set at four levels: L1 nodes, L2 arrows, L3 tests (routes and paths) and L4 sparkles. Each level gets precision, recall and F1. All four levels depend on one decision made many times: does this generated label mean the same as that answer-set node?
+
+Strict mode answers with a word rule. Labels are cleaned and stemmed and compared by Jaccard overlap. A pair matches at a score of 0.5 or more, or when every answer-set word appears in the generated label. A pair never matches across a negation or across a known pair of opposites. A label is read as the one answer-set node it matches best, and a tie means no match.
+
+Lenient mode adds two things that we had mixed together: labelled boxes count as nodes, and \texttt{aliases.yaml} lists equivalences a person checked. Update 3 separates the two switches. The pilot figures show why it matters. Boxes alone close \strictBoxesGapLthree{} of the L3 gap and \strictBoxesGapTC{} of the test-case gap on the pilot runs, and the aliases close all of it. The aliases are also the part we cannot scale. A person wrote each of them after reading a graph, they were written for these runs, and a new requirement would need new ones.
+
+The \nAliases{} aliases fall into five types (Section~\ref{sec:method}): \nAliasSynonym{} synonyms, \nAliasEventWord{} event words, \nAliasMultiNode{} multi-node entries, \nAliasContext{} context entries and \nAliasOverride{} override. Each type asks something different of a matcher, which is why we report them separately.
+
+\section{Research questions}
+
+\begin{description}
+  \item[RQ1] How well does each matcher recover the human matching decisions, pair by pair?
+  \item[RQ2] How much of the strict-to-lenient gap does it close at L1 to L4?
+  \item[RQ3] Where does it fail, and why?
+\end{description}
+
+\section{Method}\label{sec:method}
+
+\subsection{The matcher ladder}
+
+Every matcher gives a pair of labels a score between zero and one, and a pair matches when the score reaches a threshold. All of them read the same text: the cleaned label with quotes, line breaks and arrows removed. We keep the stop words, because embedding models read them. Table~\ref{tab:models} lists the models with their pinned revisions.
+
+\begin{description}[leftmargin=1.5em,style=nextline]
+  \item[M0 strict] The Update 2 word rule.
+  \item[M1 lenient] Word rule, boxes and aliases. This is the human ceiling.
+  \item[M2 BERT mean] \texttt{bert-base-uncased}, mean-pooled last layer, cosine similarity \citep{devlin2019bert}. We include it because the question named BERT. We expected it to be weak: the vectors of raw BERT occupy a narrow cone, so unrelated words already look similar \citep{ethayarajh2019contextual}.
+  \item[M3a, M3b SBERT] \texttt{all-MiniLM-L6-v2} and \texttt{all-mpnet-base-v2}, sentence encoders in the Sentence-BERT family \citep{reimers2019sbert}, cosine similarity.
+  \item[M4 cross-encoder] \texttt{stsb-roberta-base}, which reads both labels together and returns a similarity score trained on the STS benchmark \citep{cer2017stsb}.
+  \item[M5 hybrid] A pair matches if the word rule matches or the best pure semantic model passes its own threshold. On pilot data that model is the \hybridBase.
+  \item[M6 context] A label score and a context score are mixed: $s = \alpha\, s_{\text{label}} + (1-\alpha)\, s_{\text{context}}$. The context text of a node is its label followed by the labels of the nodes before and after it, and it is built on both the answer-set graph and the generated graph. We use the MPNet model and pick $\alpha$ from $\{0.5, 0.6, 0.7, 0.8, 0.9\}$ on pilot data. Arrow labels have no context and are scored by the label alone.
+\end{description}
+
+\begin{table}[t]
+\centering\small
+\caption{Models used, pinned by Hugging Face name and revision. All runs are on CPU with fixed seeds.}\label{tab:models}
+\begin{tabular}{lll}
+\toprule
+Id & Model & Revision \\
+\midrule
+\input{generated/tables/models.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Guards, boxes and several nodes}
+
+\paragraph{Guards.} The negation and opposite-word guards of Update 2 still veto a pair: a blocked pair scores zero, whatever the model says. An ablation switches them off.
+
+\paragraph{Boxes.} Every semantic matcher is reported twice, with boxes off (the clean comparison with strict) and with boxes on (the comparison with lenient). No semantic configuration uses aliases.
+
+\paragraph{One node or several.} The word rule maps a label to one answer-set node. We test three modes. In \emph{single} mode a label stands for its best node. In \emph{multi} mode it stands for every node whose score reaches the threshold and lies within $0.05$ of the best one, which is the only mode that can recover a label such as ``Back, Forward, Home, Reload Present?'' with four nodes. In \emph{hungarian} mode we assign the nodes and boxes of a run one-to-one to answer-set nodes with the Hungarian method \citep{kuhn1955hungarian} and keep the pairs that reach the threshold.
+
+\paragraph{Event words.} Route checkpoints such as ``yes'' and ``do nothing'' are matched to the labels of path steps. In semantic configurations each wording is also scored against the step label with the same matcher and threshold. A switch (\texttt{+noevents}) turns this off for the ablation.
+
+\subsection{Gold set}
+
+For every generated node, box and arrow label of all \nPilotRuns{} pilot and \nOfficialRuns{} official runs we pair the label with every answer-set node of its requirement, and with every event word of that requirement's routes. The gold decision is the lenient decision of Update 2: word rule, aliases and overrides, with each alias applied only to the requirement and runs it was written for. This gives \nGoldPairs{} pairs, \nGoldNodePairs{} of them label-to-node pairs, of which \nGoldPositive{} are positive. Of these, \nGoldLexicalPositive{} come from the word rule and the rest (and the event pairs) from aliases.
+
+Each alias carries one type. \emph{Context} entries are those whose meaning depends on where the label sits in the graph; we started from the list in the brief and added the three B23 entries, whose stated reason holds only on the match branch (Table~\ref{tab:context}). An \emph{override} has an empty meaning and cancels a wrong automatic match. An \emph{event word} entry names a route word such as ``do nothing''. A \emph{multi-node} entry stands for several answer-set nodes. Everything else is a \emph{synonym}.
+
+\begin{table}[t]
+\centering\small
+\caption{Aliases of type context.}\label{tab:context}
+\begin{tabular}{ll}
+\toprule
+Requirement & Label \\
+\midrule
+\input{generated/tables/context_aliases.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Thresholds without leakage}
+
+We swept thresholds from \sweepLow{} to \sweepHigh{} in steps of 0.05 on the pilot runs only, and chose the one with the best pair-level F1. To estimate how well that choice generalises we also ran leave-one-requirement-out: the threshold is picked on nine pilot requirements and tested on the tenth. The final thresholds (Table~\ref{tab:thr}) were frozen and used unchanged on the official B2 runs. We never edited \texttt{aliases.yaml} or the gold set to raise a score. We call the matcher with the highest held-out mean F1 the best matcher. We leave the hybrid out of that ranking, because its best threshold lies at the edge of the grid, where the semantic part never fires and the hybrid reduces to the word rule.
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen thresholds and pair-level F1 (percent). LORO is leave-one-requirement-out over the ten pilot requirements: mean, standard deviation, range.}\label{tab:thr}
+\begin{tabular}{lrrlrrrr}
+\toprule
+Matcher & Thr. & $\alpha$ & Base & Pilot F1 & LORO F1 & SD & Range \\
+\midrule
+\input{generated/tables/thresholds.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gap closed}
+
+For a level and a requirement group, with $v(\cdot)$ the score of a configuration (mean F1 for L1 to L3, the sum of test cases covered and of sparkles met for the last two),
+\begin{equation}
+  \text{gap closed}(c) = \frac{v(c) - v(\text{strict})}{v(\text{lenient}) - v(\text{strict})}.
+\end{equation}
+Zero means no better than strict and one means as good as lenient. The ratio is not clipped: a negative value means worse than strict, and a value above one means a matcher credited more than the human reading did, which is often a sign of false matches rather than a gain. We write n/a when lenient equals strict.
+
+\section{Results}
+
+\subsection{RQ1: pair-level agreement with the human decisions}
+
+Table~\ref{tab:pair} gives precision, recall and F1 over the label-to-node pairs. The strict rule is the strongest on precision and the weakest on aliases, as expected: its recall on alias pairs is close to zero (Table~\ref{tab:alias}). Raw BERT is the weakest semantic matcher. Its best threshold is high, and at that threshold it loses many pairs the word rule finds, so its recall on pairs the word rule already matched is only \bertMeanRecLexical\%. The sentence encoders and the cross-encoder do better, and the cross-encoder has the highest F1 of the pure semantic matchers on the pilot runs (\crossPairFPilot\%). Even so, no pure semantic matcher beats strict (\strictPairFPilot\%) on pair-level F1. The reason is the make-up of the gold set: \nGoldLexicalPositive{} of its positive node pairs are pairs the word rule finds by construction, and the models lose some of them (strict recall on them is \strictRecLexical\%, MPNet \sbertMpnetRecLexical\%) while gaining alias pairs (\sbertMpnetRecAlias\% for MPNet against \strictRecAlias\% for strict). The hybrid ties strict, since its threshold sits at the top of the grid. The best held-out score among the non-hybrid matchers belongs to \bestMatcherName{} (\bestLoroF\%), but the spread between requirements is wide for every matcher, from near zero to near one, so differences of a few points between the better matchers are within noise.
+
+\begin{table}[t]
+\centering\small
+\caption{Pair-level results of the single-node mode (percent). Thresholds were chosen on the pilot runs; the official columns are the three B2 runs, held out.}\label{tab:pair}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & Thr. & \multicolumn{3}{c}{Pilot (P / R / F1)} & LORO F1 & \multicolumn{3}{c}{Official B2 (P / R / F1)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){7-9}
+Matcher &  & P & R & F1 & & P & R & F1 \\
+\midrule
+\input{generated/tables/pair_eval.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{generated/figures/sweep_f1.pdf}
+\caption{Pair-level F1 against threshold on the pilot runs, one line per matcher.}\label{fig:sweep}
+\end{figure}
+
+Figure~\ref{fig:sweep} shows how the matchers behave. Raw BERT is almost flat over most of the grid and only drops once the threshold passes its narrow band of scores: nearly every pair of labels scores high, so below that point the threshold hardly filters anything and the best-one rule does the work. The sentence encoders and the context matcher peak at a low or middle threshold and fall as it rises. The hybrid rises with the threshold and ends at the level of the word rule, which is the sign that the semantic part adds nothing at the thresholds where it is selective.
+
+\subsection{RQ2: how much of the gap each matcher closes}
+
+Table~\ref{tab:gap} and Figure~\ref{fig:gap} give gap closed for the pilot totals and for the official B2 runs. On the pilot runs, the matchers with a sentence-level model close roughly half of the test-case gap (\sbertMpnetBoxesGapTC{} for SBERT MPNet, \crossBoxesGapTC{} for the cross-encoder, \contextBoxesGapTC{} for the context matcher). Raw BERT closes a negative share, \bertMeanBoxesGapTC{}, which means it covers fewer test cases than strict. The hybrid stays at the strict level because its tuned threshold effectively disables the semantic part.
+
+The L4 column needs care. Values above one mean that the semantic configuration met more sparkles than the lenient reading did. The sparkle checks look for nodes in the graph, and a false match can satisfy one. We therefore do not read that column as an improvement.
+
+\begin{table}[t]
+\centering\small
+\caption{Share of the strict-to-lenient gap closed. Top block: pilot totals. Bottom block: official B2 runs. n/a means lenient equals strict.}\label{tab:gap}
+\begin{tabular}{lrrrrr}
+\toprule
+Config & L1 & L2 & L3 & Test cases & L4 \\
+\midrule
+\input{generated/tables/gap_closed.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{generated/figures/gap_closed_levels.pdf}
+\caption{Gap closed per level on the pilot runs.}\label{fig:gap}
+\end{figure}
+
+Table~\ref{tab:b2} shows the official B2 runs. These runs were not used for any threshold. Strict mode scores zero at L2 on all three runs, and the lenient gain there comes from boxes, not aliases. The semantic matchers cannot repeat it with boxes alone, and some of them lower L1 precision by matching extra nodes. With only three runs and two test cases per run we draw no conclusion beyond this: the pilot gains do not carry over visibly to B2.
+
+\begin{table}[t]
+\centering\small
+\caption{B2 official runs: recall / precision / F1 (percent) per run, test cases covered and sparkles met.}\label{tab:b2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+ & Run 1 & Run 2 & Run 3 \\
+\midrule
+\input{generated/tables/b2_results_matchers.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Figure~\ref{fig:heat} and Table~\ref{tab:pilot} break the pilot result down by requirement. The gain is uneven. B20 and B19 gain most. B11 is already at its maximum under strict. B12 and B15 gain little or nothing for most matchers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{generated/figures/per_requirement_heatmap.pdf}
+\caption{Test cases covered per requirement and configuration on the pilot runs (three runs per requirement).}\label{fig:heat}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Pilot runs: test cases covered per requirement and configuration. The last row counts sparkles met.}\label{tab:pilot}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+\input{generated/tables/pilot_matchers_header.tex}
+\midrule
+\input{generated/tables/pilot_matchers.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Ablation}
+
+Table~\ref{tab:abl} varies one thing at a time for the best matcher. Switching the guards off lowers pair-level F1 (\ablContextNoguardsPairF\% against \ablContextPairF\%) and leaves the test-case count unchanged, so the guards earn their place. Event-word matching changes the test-case count by one (\ablContextNoeventsTC{} without it, \ablContextTC{} with it), which fits the weak event-word results in the next section: short words give the models little to work with. Hungarian assignment lowers pair-level F1 (\ablContextHungarianPairF\%) and the test-case count (\ablContextHungarianTC), because it forbids two nodes from standing for the same answer-set node. On the pilot runs, boxes do not change the semantic results, since few pilot graphs use them.
+
+\begin{table}[t]
+\centering\small
+\caption{Ablation for the best matcher on the pilot runs: pair-level F1 (percent), test cases covered, sparkles met, mean L1 F1 and L2 F1 (percent), and test cases covered on the official B2 runs.}\label{tab:abl}
+\begin{tabular}{lrrrrrr}
+\toprule
+Config & Pair F1 & TC & L4 & L1 F1 & L2 F1 & B2 TC \\
+\midrule
+\input{generated/tables/ablation.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Error analysis by alias type (RQ3)}\label{sec:errors}
+
+Table~\ref{tab:alias} shows recall on the pairs a human matched through an alias, split by alias type, with the number of pairs in brackets. The last two columns show recall on pairs the word rule already matched, and how many of the override pairs a matcher wrongly matched.
+
+\begin{table}[t]
+\centering\small
+\caption{Recall on alias pairs by alias type (percent, number of pairs in brackets), recall on pairs the word rule matches, and override pairs wrongly matched.}\label{tab:alias}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Matcher & Synonym & Multi-node & Event word & Context & Word-rule pairs & Overrides matched \\
+\midrule
+\input{generated/tables/alias_types.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{generated/figures/alias_type_recall.pdf}
+\caption{Recall on alias pairs by alias type.}\label{fig:alias}
+\end{figure}
+
+Three patterns stand out.
+
+\paragraph{Synonyms are within reach, but only for the sentence encoders.} SBERT MPNet finds \sbertMpnetRecSynonym\% of the synonym pairs and the context matcher \contextRecSynonym\%, against \bertMeanRecSynonym\% for raw BERT. These are the aliases we wrote for labels like ``Additional Buttons Present?'' standing for ``Other(s)''.
+
+\paragraph{Multi-node, event-word and context aliases are mostly missed.} A pairwise similarity score has no way to say that one label stands for four nodes, or that ``Click Back'' means a different thing on two branches of one graph. Over all alias pairs the best matcher reaches \bestRecAlias\% recall, but for event-word aliases every matcher scores \contextRecEventWord\%. The multi mode raises multi-node recall from \bestSingleRecMulti\% to \bestMultiRecMulti\%, a small gain, at the cost of pair-level F1 (\bestPairFAll\% falls to \bestMultiPairF\%).
+
+\paragraph{Related is not the same.} The models give high scores to labels that share a topic. Table~\ref{tab:errors} lists examples picked by rule from the errors of the best matcher: the highest, the median and the lowest score for each failure type. The most frequent type is a spurious match (\errSpuriousFP{} pairs), where the model matches two labels that nobody matched, such as an arrow ``Cancel pressed'' with the node ``Cancel Button''. Next come matches that the aliases contradict (\errAliasContradictedFP{}) and word-rule matches the model misses (\errLexicalMissFN{}). The word rule's own matches are the model's blind spot too: ``Home Icon Feasible?'' against ``Home'' scores low because the extra words dominate the vector. Override pairs are the cases where the word rule matched something wrong and a person cancelled it. Of \bestOverPairs{} such pairs, the best matcher wrongly matches \bestOverFalse{}, the same number as strict.
+
+\begin{longtable}{p{2.6cm}p{0.8cm}p{4.2cm}p{4.2cm}p{0.9cm}}
+\caption{Error examples of the best matcher (highest, median, lowest score per failure type). FN: a match the human made and the matcher missed. FP: a match the matcher made and the human did not.}\label{tab:errors}\\
+\toprule
+Failure type (count) & Req. & Generated label & Answer-set label & Score \\
+\midrule
+\endfirsthead
+\toprule
+Failure type (count) & Req. & Generated label & Answer-set label & Score \\
+\midrule
+\endhead
+\input{generated/tables/error_examples.tex}
+\bottomrule
+\end{longtable}
+
+\section{Threats to validity}
+
+\begin{itemize}
+  \item \textbf{Few runs.} We have three runs per requirement and only one requirement (B2) with official runs. The thresholds rest on \nPilotRuns{} pilot runs, and the leave-one-requirement-out spread is large.
+  \item \textbf{One annotator.} A single person wrote the gold set and the aliases. We have no second annotator and no agreement figure.
+  \item \textbf{The gold set is the lenient reading.} The human ceiling is perfect by construction. Where \texttt{aliases.yaml} is silent the gold falls back on the word rule, which is the thing we compare against.
+  \item \textbf{Aliases were written for these runs.} They were chosen after reading the runs, so recall on alias pairs describes these runs and not a fresh requirement.
+  \item \textbf{Small thresholds sample.} Thresholds from a sweep over \nPilotRuns{} runs may not suit another domain.
+  \item \textbf{Model choice.} We tested four public models. Others, or fine-tuning on labelled pairs, may behave differently.
+  \item \textbf{No compilation check.} The LaTeX sources of this report were not compiled where we built them; we checked file targets by script, and they should be compiled on Overleaf.
+\end{itemize}
+
+\section{Next steps}
+
+\begin{enumerate}
+  \item \textbf{Graph-level alignment.} Context aliases and multi-node aliases need the structure around a node. Similarity flooding \citep{melnik2002similarity} propagates label similarity along edges and is the natural next method.
+  \item \textbf{A second annotator.} Two people reviewing the aliases independently would give Cohen's kappa and show how much of the gold set is a matter of taste.
+  \item \textbf{An LLM judge as a ceiling.} A language model asked to judge each pair, with the neighbours in the prompt, would show how far a stronger reader gets without hand-written aliases.
+  \item \textbf{More official runs.} Official runs for more requirements than B2 are the only way to test whether the pilot thresholds transfer.
+\end{enumerate}
+
+\section{Reproducibility}
+
+The code is in \texttt{coverage-tool/}. One command runs everything:
+\begin{verbatim}
+pip install -r requirements-semantic.txt
+python run_all.py --configs all --out results/
+python scripts/make_update3_tex.py
+\end{verbatim}
+The strict and lenient rows of \texttt{results/summary.csv} are byte-identical to Update 2, and \texttt{tests/test\_b2\_worked\_example.py} still passes. All embeddings are cached in \texttt{cache/embeddings/}, keyed by model, revision and text, so a second run issues no model calls and the output files do not change. Models and revisions are in Table~\ref{tab:models}. Every number in this report comes from the files in \texttt{results/update3/} through \texttt{numbers.tex} and the tables in \texttt{generated/}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

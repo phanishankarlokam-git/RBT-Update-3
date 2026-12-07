@@ -1,0 +1,11 @@
+# Extra dependencies for Update 3 (semantic matching). Update 2 modes do not need these.
+# CPU-only torch: pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch
+sentence-transformers
+transformers
+scipy
+scikit-learn
+matplotlib
+pandas
+numpy

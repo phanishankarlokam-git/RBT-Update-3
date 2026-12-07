@@ -1,0 +1,138 @@
+{
+  "alias_types": {
+    "context": 10,
+    "event_word": 8,
+    "multi_node": 3,
+    "override": 1,
+    "synonym": 43
+  },
+  "alphas": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "best": "context",
+  "best_pure": "cross",
+  "configs": [
+    "strict",
+    "strict+boxes",
+    "strict+aliases",
+    "lenient",
+    "bert-mean",
+    "bert-mean+boxes",
+    "sbert-mini",
+    "sbert-mini+boxes",
+    "sbert-mpnet",
+    "sbert-mpnet+boxes",
+    "cross",
+    "cross+boxes",
+    "hybrid",
+    "hybrid+boxes",
+    "context",
+    "context+boxes",
+    "context+noguards",
+    "context+noevents",
+    "context+multi",
+    "context+hungarian",
+    "context+boxes+noguards",
+    "context+boxes+noevents",
+    "context+boxes+multi",
+    "context+boxes+hungarian"
+  ],
+  "context_aliases": [
+    [
+      "B16",
+      "Click Back"
+    ],
+    [
+      "B12",
+      "Main Window"
+    ],
+    [
+      "B15",
+      "Main Window"
+    ],
+    [
+      "B19",
+      "Current Page Displayed"
+    ],
+    [
+      "B19",
+      "Page Displayed"
+    ],
+    [
+      "B20",
+      "Document Is Current"
+    ],
+    [
+      "B11",
+      "the current page is cleared"
+    ],
+    [
+      "B23",
+      "New Document Becomes Current"
+    ],
+    [
+      "B23",
+      "New Document Becomes Current Document"
+    ],
+    [
+      "B23",
+      "Current Document Updated"
+    ]
+  ],
+  "failure_counts": {
+    "alias-contradicted|FP": 26,
+    "context|FN": 7,
+    "event_word|FN": 12,
+    "lexical-miss|FN": 26,
+    "multi_node|FN": 6,
+    "override-matched|FP": 3,
+    "spurious|FP": 55,
+    "synonym|FN": 18
+  },
+  "hybrid_base": "cross",
+  "models": {
+    "bert-mean": {
+      "kind": "bert",
+      "name": "bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    },
+    "cross": {
+      "kind": "cross",
+      "name": "cross-encoder/stsb-roberta-base",
+      "revision": "d576534b67143e2c70ee9966d7fdbf5835728d13"
+    },
+    "sbert-mini": {
+      "kind": "st",
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "sbert-mpnet": {
+      "kind": "st",
+      "name": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130"
+    }
+  },
+  "n_gold_pairs": 2902,
+  "n_runs": 33,
+  "primary": "context+boxes",
+  "sweep": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ]
+}

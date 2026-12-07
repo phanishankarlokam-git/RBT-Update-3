@@ -1,0 +1,47 @@
+% Speaker script, one entry per frame of frames.tex. Read by main.tex (as notes) and by pitch_script.tex.
+% Every number is a macro from generated/numbers.tex.
+
+\expandafter\newcommand\csname pitch@one\endcsname{%
+Good morning, Professor Niu. This is our third update on the coverage tool. In the last meeting you asked us to try more advanced matching of node names, for example with BERT similarity. So today I will show what we built, how we kept the evaluation honest, and what the numbers say, including the parts that did not work. The talk takes about eight minutes.}
+
+\expandafter\newcommand\csname pitch@two\endcsname{%
+Here is the answer first. We built seven matchers and tuned each of them on the pilot runs only. Sentence-level models close about half of the gap between strict and lenient mode, without any hand-written alias. Raw BERT is worse than our old word rule. And the aliases that depend on the surrounding graph, and the event words, are still missed. I will go through the evidence in that order.}
+
+\expandafter\newcommand\csname pitch@three\endcsname{%
+A quick reminder of where we were. In strict mode the pilot runs cover \strictTCPilot{} of \TCtotalPilot{} test cases. In lenient mode they cover \lenientTCPilot{}. The sparkles move from \strictLfourPilot{} to \lenientLfourPilot{}. Boxes alone close \strictBoxesGapTC{} of that gap. Everything else comes from the \nAliases{} aliases a person wrote. So the gap is human judgement, and that is the part we want a model to take over.}
+
+\expandafter\newcommand\csname pitch@four\endcsname{%
+We ask three questions. First, how well does each matcher recover the decisions a person made, pair by pair? Second, how much of the gap between strict and lenient does it close at each of the four levels? Third, where does it fail, and why? The third question matters most for deciding what to do next.}
+
+\expandafter\newcommand\csname pitch@five\endcsname{%
+This is the ladder. M0 is the old word rule, and M1 is the lenient mode, which serves as the human ceiling. M2 is plain BERT with mean pooling, because you named BERT. M3 are two sentence encoders. M4 is a cross-encoder that reads both labels together. M5 is a hybrid that keeps the word rule and adds a model. M6 adds the neighbours of a node to the comparison. The negation guards of Update 2 still apply to all of them.}
+
+\expandafter\newcommand\csname pitch@six\endcsname{%
+To measure a matcher we need the right answers. We built a gold set of \nGoldPairs{} label pairs from the lenient decisions of Update 2, so the human judgement is the reference. We also sorted the aliases into five types: synonyms, event words, multi-node entries, context entries, and overrides that cancel a wrong match. This sorting is what lets us say later which kind of judgement a model can reproduce.}
+
+\expandafter\newcommand\csname pitch@seven\endcsname{%
+We were careful about leakage. Every threshold was chosen on the \nPilotRuns{} pilot runs only, by sweeping from \sweepLow{} to \sweepHigh{}. To see how stable the choice is, we left one requirement out at a time and tested on it. The final threshold was then frozen and applied to the official B2 runs without change. We never edited the aliases or the gold set to improve a score.}
+
+\expandafter\newcommand\csname pitch@eight\endcsname{%
+This table is the first question, in F1 over label pairs. Plain BERT reaches \bertMeanPairFPilot\% on the pilot runs, far below strict at \strictPairFPilot\%. The sentence encoders and the cross-encoder are in between, and none of the pure semantic matchers beats strict on this measure, because strict finds all the pairs the word rule defines. The point is what they add: they find alias pairs that strict cannot find at all.}
+
+\expandafter\newcommand\csname pitch@nine\endcsname{%
+This is the second question. For each level, a value of one hundred percent means the matcher is as good as lenient, and zero means no better than strict. Sentence encoders close roughly half of the test-case gap and about two thirds at L1. Plain BERT goes negative, meaning it covers fewer test cases than strict. Values above one hundred at L4 are a warning, not a success: false matches can satisfy a sparkle check.}
+
+\expandafter\newcommand\csname pitch@ten\endcsname{%
+Now the official B2 runs, which no threshold has seen. Strict gets zero at L2. Boxes recover most of that, and lenient adds the aliases. The semantic matchers do not improve on boxes alone here, and some lose a little at L1 because they match extra nodes. With three runs and two test cases per run, we do not draw a strong conclusion, but we also cannot claim that the pilot gains carry over.}
+
+\expandafter\newcommand\csname pitch@eleven\endcsname{%
+This heatmap breaks the pilot result down by requirement. B20 and B19 gain the most, from strict to the sentence models. B11 is already complete under strict. B12 and B15 gain little for most matchers. The gain is uneven, and that unevenness already hints at the answer to the third question.}
+
+\expandafter\newcommand\csname pitch@twelve\endcsname{%
+Here is the third question. Each group of bars is an alias type, and the height is the share of those alias pairs a matcher recovers. Synonyms are within reach of the sentence encoders. Multi-node aliases, event words and context aliases are mostly missed. A similarity score between two labels cannot say that one label stands for four nodes, or that a click means different things on two branches.}
+
+\expandafter\newcommand\csname pitch@thirteen\endcsname{%
+We also varied one thing at a time for the best matcher, which is \bestMatcherName. Without the guards the pair-level score drops from \ablContextPairF\% to \ablContextNoguardsPairF\%. Matching event words changes the test-case count by one. Hungarian assignment lowers the pair score and the test-case count. Multi mode helps multi-node aliases a little and costs precision. Boxes change nothing on the pilot graphs.}
+
+\expandafter\newcommand\csname pitch@fourteen\endcsname{%
+Some limits. We have three runs per requirement and official runs for only one requirement. One person wrote the gold set and the aliases, so we have no agreement figure. The gold set is the lenient reading itself, so the ceiling is perfect by construction. We compare labels in pairs, with no graph alignment. And we could not compile the slides and report ourselves, so please let us know if Overleaf complains.}
+
+\expandafter\newcommand\csname pitch@fifteen\endcsname{%
+Next we see four options. Graph-level alignment, for example similarity flooding, which attacks the context and multi-node failures directly. A second annotator, to measure how much of the gold set is taste. An LLM judge as a ceiling. And more official runs beyond B2. We would like your decision on which to do first. Our own suggestion is graph-level alignment. Thank you.}

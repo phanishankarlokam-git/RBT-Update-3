@@ -1,0 +1,154 @@
+matcher,error,failure_type,requirement,source,run,element_kind,gen_label,ref_id,ref_label,ref_kind,score,gold_origin,alias_type
+context,FP,spurious,B2,official,run1,node,HTML content displayed here,HDZ,HTML Display Zone,node,0.5502,none,
+context,FP,spurious,B2,official,run2,node,Content displayed here,HDZ,HTML Display Zone,node,0.3313,none,
+context,FP,spurious,B2,official,run2,box,Fixed Browser Components,LB,Launching Browser,node,0.3728,lexical,
+context,FN,lexical-miss,B2,official,run2,box,Fixed Browser Components,FIX,Fixed,node,0.0925,lexical,
+context,FN,synonym,B2,official,run2,box,Dynamic Content Area,TBI,To Be Implemented,node,0.0583,alias,synonym
+context,FP,spurious,B2,official,run3,node,Main Screen,MMB,Main Menu Bar,node,0.5469,none,
+context,FN,lexical-miss,B2,official,run3,box,Fixed Components,FIX,Fixed,node,0.194,lexical,
+context,FN,synonym,B2,official,run3,box,Dynamic Content Area,TBI,To Be Implemented,node,0.0583,alias,synonym
+context,FP,spurious,B2,pilot,run1,node,Main Screen Displayed,MMB,Main Menu Bar,node,0.426,none,
+context,FP,spurious,B2,pilot,run1,arrow,verify toolbar,NT,Navigational Toolbar,node,0.5074,none,
+context,FP,spurious,B2,pilot,run1,arrow,verify URL field,TFUE,Text Field for URL Entry,node,0.5849,none,
+context,FP,spurious,B2,pilot,run2,node,Main Screen Complete,MMB,Main Menu Bar,node,0.4559,none,
+context,FP,spurious,B2,pilot,run3,node,Main Screen Displayed,MMB,Main Menu Bar,node,0.426,none,
+context,FN,lexical-miss,B5,pilot,run1,node,Close Present?,CLOSE,Close,node,0.3671,lexical,
+context,FN,synonym,B5,pilot,run1,node,Extra Options Present?,OTH,"Other(s) (e.g., Save)",node,0.2891,alias,synonym
+context,FN,synonym,B5,pilot,run1,node,Extra Option Found,OTH,"Other(s) (e.g., Save)",node,0.2411,alias,synonym
+context,FP,spurious,B5,pilot,run1,node,Fail,EXIT,Exit,node,0.45,none,
+context,FP,spurious,B5,pilot,run1,arrow,Yes,CLOSE,Close,node,0.4795,none,
+context,FN,lexical-miss,B5,pilot,run2,node,Application Exited,EXIT,Exit,node,0.3709,lexical,
+context,FP,spurious,B5,pilot,run2,arrow,"click ""File""",FM,“File” Menu,node,0.5714,none,
+context,FN,lexical-miss,B5,pilot,run2,arrow,"select ""Close""",CLOSE,Close,node,0.4433,lexical,
+context,FP,spurious,B5,pilot,run2,arrow,"select ""Close""",EXIT,Exit,node,0.4835,lexical,
+context,FP,spurious,B5,pilot,run2,arrow,menu dismissed,FM,“File” Menu,node,0.4563,none,
+context,FP,spurious,B5,pilot,run3,node,"Click ""File""",FM,“File” Menu,node,0.5714,none,
+context,FN,lexical-miss,B5,pilot,run3,node,"Verify ""Close"" Present",CLOSE,Close,node,0.3285,lexical,
+context,FN,synonym,B5,pilot,run3,node,Other Options Present?,OTH,"Other(s) (e.g., Save)",node,0.3496,alias,synonym
+context,FP,spurious,B5,pilot,run3,node,Dismiss Menu,FM,“File” Menu,node,0.4424,none,
+context,FP,spurious,B5,pilot,run3,arrow,Yes,CLOSE,Close,node,0.4795,none,
+context,FN,lexical-miss,B7,pilot,run1,node,Home Button Present,HOME,Home,node,0.4082,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Other Buttons?,OTH,Other(s),node,0.3358,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Other Buttons Present,OTH,Other(s),node,0.2236,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Back Icon Feasible?,BACK,Back or <--,node,0.4462,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Back Renders Icon,BACK,Back or <--,node,0.4423,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Back Renders Text,BACK,Back or <--,node,0.4417,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Forward Icon Feasible?,FWD,Forward or -->,node,0.4938,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Forward Renders Icon,FWD,Forward or -->,node,0.4077,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Forward Renders Text,FWD,Forward or -->,node,0.4859,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Home Icon Feasible?,HOME,Home,node,0.3544,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Home Renders Icon,HOME,Home,node,0.3616,lexical,
+context,FN,lexical-miss,B7,pilot,run1,node,Home Renders Text,HOME,Home,node,0.3459,lexical,
+context,FN,lexical-miss,B7,pilot,run2,node,Home Button Present,HOME,Home,node,0.4082,lexical,
+context,FN,synonym,B7,pilot,run2,node,Additional Buttons Present?,OTH,Other(s),node,0.1906,alias,synonym
+context,FN,synonym,B7,pilot,run2,node,Additional Buttons Rendered,OTH,Other(s),node,0.1636,alias,synonym
+context,FN,lexical-miss,B7,pilot,run2,node,Render Arrow and Home Icons,HOME,Home,node,0.2785,lexical,
+context,FN,multi_node,B7,pilot,run3,node,"Back, Forward, Home, Reload Present?",BACK,Back or <--,node,0.3708,alias,multi_node
+context,FN,multi_node,B7,pilot,run3,node,"Back, Forward, Home, Reload Present?",FWD,Forward or -->,node,0.3907,alias,multi_node
+context,FN,multi_node,B7,pilot,run3,node,"Back, Forward, Home, Reload Present?",HOME,Home,node,0.3769,alias,multi_node
+context,FN,lexical-miss,B7,pilot,run3,node,Other Action Buttons Present?,OTH,Other(s),node,0.1371,lexical,
+context,FN,lexical-miss,B7,pilot,run3,node,Render Other Buttons,OTH,Other(s),node,0.1185,lexical,
+context,FN,lexical-miss,B7,pilot,run3,node,Render Arrow/Home Icons,HOME,Home,node,0.3163,lexical,
+context,FN,lexical-miss,B7,pilot,run3,node,"Render Text Labels (e.g. ""Back"", ""<--"")",BACK,Back or <--,node,0.2069,lexical,
+context,FP,spurious,B11,pilot,run1,arrow,display a page,CP,Current Page,node,0.597,none,
+context,FP,override-matched,B11,pilot,run3,arrow,the current page is cleared,CP,Current Page,node,0.6693,override,context
+context,FP,spurious,B12,pilot,run1,node,Click OK,DEC,“OK” or “Cancel”?,node,0.3685,none,
+context,FP,spurious,B12,pilot,run1,node,Click Cancel,CB,“Cancel” Button,node,0.8585,none,
+context,FN,multi_node,B12,pilot,run1,node,Dialog Closes; Contents Remembered and Copied to Address Field,CPW,Closing Pop-up Window,node,0.5136,alias,multi_node
+context,FN,synonym,B12,pilot,run1,node,Dialog Closes; No Further Action Taken,CPW,Closing Pop-up Window,node,0.0,alias,synonym
+context,FP,spurious,B12,pilot,run2,arrow,press OK,OKB,“OK” Button,node,0.6545,none,
+context,FP,spurious,B12,pilot,run2,arrow,press Cancel,CB,“Cancel” Button,node,0.8781,none,
+context,FP,alias-contradicted,B12,pilot,run2,arrow,remember text field contents,TF,Text Field,node,0.6379,alias,synonym
+context,FN,synonym,B12,pilot,run2,arrow,remember text field contents,TFC,Text Field Content Copied to Address Field,node,0.4973,alias,synonym
+context,FN,context,B12,pilot,run3,node,Main Window,BR,Browser,node,0.2984,alias,context
+context,FP,alias-contradicted,B12,pilot,run3,node,Main Window,PW,Pop-up Window,node,0.5289,alias,context
+context,FP,spurious,B12,pilot,run3,arrow,OK pressed (empty field),OKB,“OK” Button,node,0.5831,none,
+context,FP,spurious,B12,pilot,run3,arrow,OK pressed,OKB,“OK” Button,node,0.5147,none,
+context,FP,spurious,B12,pilot,run3,arrow,Cancel pressed (empty field),CB,“Cancel” Button,node,0.6616,none,
+context,FP,spurious,B12,pilot,run3,arrow,Cancel pressed,CB,“Cancel” Button,node,0.8892,none,
+context,FP,alias-contradicted,B15,pilot,run1,node,Additional Info Shown,RDV,Release Date and Version Number,node,0.3014,alias,synonym
+context,FN,synonym,B15,pilot,run1,node,Additional Info Shown,OTH,Other(s),node,0.3004,alias,synonym
+context,FP,override-matched,B15,pilot,run1,node,About Pop-up Window Closed,PW,Pop-up Window,node,0.6974,override,override
+context,FP,spurious,B15,pilot,run1,arrow,pop-up opens,PW,Pop-up Window,node,0.784,none,
+context,FN,lexical-miss,B15,pilot,run1,arrow,other info included,OTH,Other(s),node,0.2185,lexical,
+context,FP,spurious,B15,pilot,run1,arrow,close pop-up,PW,Pop-up Window,node,0.7445,none,
+context,FN,lexical-miss,B15,pilot,run1,arrow,return to browser,BR,Browser,node,0.4444,lexical,
+context,FP,spurious,B15,pilot,run2,arrow,read pop-up text,PW,Pop-up Window,node,0.5997,none,
+context,FP,spurious,B15,pilot,run2,arrow,close pop-up,PW,Pop-up Window,node,0.7445,none,
+context,FN,context,B15,pilot,run3,node,Main Window,BR,Browser,node,0.2984,alias,context
+context,FN,synonym,B15,pilot,run3,node,About Dialog Displayed,PW,Pop-up Window,node,0.5883,alias,synonym
+context,FN,synonym,B15,pilot,run3,node,Optional Info Displayed,OTH,Other(s),node,0.1003,alias,synonym
+context,FP,spurious,B15,pilot,run3,arrow,popup opens,PW,Pop-up Window,node,0.7826,none,
+context,FN,multi_node,B15,pilot,run3,arrow,"name, CS 585 mention, release date, version # shown",NP,Name of Programmer,node,0.2883,alias,multi_node
+context,FN,multi_node,B15,pilot,run3,arrow,"name, CS 585 mention, release date, version # shown",MH,Mention of Homework Assignment for CS 585,node,0.4695,alias,multi_node
+context,FP,spurious,B15,pilot,run3,arrow,close popup,PW,Pop-up Window,node,0.7206,none,
+context,FP,alias-contradicted,B16,pilot,run1,node,Page2 Current (1 Previous Page),CPP,Current Page = Previous Page,node,0.8936,alias,event_word
+context,FN,event_word,B16,pilot,run1,node,Page2 Current (1 Previous Page),(yes),yes,event,0.0136,alias,event_word
+context,FP,alias-contradicted,B16,pilot,run1,node,Page2 Current (1 Previous Page),(previous page exists),previous page exists,event,0.7514,alias,event_word
+context,FP,alias-contradicted,B16,pilot,run1,node,Page3 Current (2 Previous Pages),CPP,Current Page = Previous Page,node,0.8107,alias,event_word
+context,FN,event_word,B16,pilot,run1,node,Page3 Current (2 Previous Pages),(yes),yes,event,0.0142,alias,event_word
+context,FP,alias-contradicted,B16,pilot,run1,node,Page3 Current (2 Previous Pages),(previous page exists),previous page exists,event,0.716,alias,event_word
+context,FP,spurious,B16,pilot,run1,arrow,Open Page2,CPP,Current Page = Previous Page,node,0.6136,none,
+context,FP,spurious,B16,pilot,run1,arrow,Open Page2,(previous page exists),previous page exists,event,0.5792,none,
+context,FP,spurious,B16,pilot,run1,arrow,Open Page3,CPP,Current Page = Previous Page,node,0.5418,none,
+context,FP,spurious,B16,pilot,run1,arrow,Open Page3,(previous page exists),previous page exists,event,0.5014,none,
+context,FN,context,B16,pilot,run1,arrow,Click Back,CPP,Current Page = Previous Page,node,0.3457,alias,context
+context,FN,event_word,B16,pilot,run1,arrow,Click Back (no previous page: disabled or no-op),BBD,“Back” Button Disabled,node,0.0,alias,event_word
+context,FN,event_word,B16,pilot,run1,arrow,Click Back (no previous page: disabled or no-op),(do nothing),do nothing,event,0.2387,alias,event_word
+context,FN,synonym,B16,pilot,run2,node,No Previous Page (Back Disabled but Visible),BBD,“Back” Button Disabled,node,0.0,alias,synonym
+context,FN,event_word,B16,pilot,run2,node,"No Previous Page (Back Enabled, No Action)",BBC,“Back” Button Clickable,node,0.0,alias,event_word
+context,FN,event_word,B16,pilot,run2,node,"No Previous Page (Back Enabled, No Action)",(do nothing),do nothing,event,0.1093,alias,event_word
+context,FP,alias-contradicted,B16,pilot,run2,node,One Previous Page (Back Enabled),DEC,Previous page exists?,node,0.7423,alias,event_word
+context,FN,event_word,B16,pilot,run2,node,One Previous Page (Back Enabled),BBC,“Back” Button Clickable,node,0.5514,alias,event_word
+context,FN,event_word,B16,pilot,run2,node,One Previous Page (Back Enabled),(yes),yes,event,0.0212,alias,event_word
+context,FP,alias-contradicted,B16,pilot,run2,node,One Previous Page (Back Enabled),(previous page exists),previous page exists,event,0.7423,alias,event_word
+context,FP,alias-contradicted,B16,pilot,run2,node,Two or More Previous Pages (Back Enabled),DEC,Previous page exists?,node,0.7355,alias,event_word
+context,FN,event_word,B16,pilot,run2,node,Two or More Previous Pages (Back Enabled),BBC,“Back” Button Clickable,node,0.5362,alias,event_word
+context,FN,event_word,B16,pilot,run2,node,Two or More Previous Pages (Back Enabled),(yes),yes,event,0.0,alias,event_word
+context,FP,alias-contradicted,B16,pilot,run2,node,Two or More Previous Pages (Back Enabled),(previous page exists),previous page exists,event,0.7355,alias,event_word
+context,FN,event_word,B16,pilot,run2,arrow,"click Back, no previous page: no action",(do nothing),do nothing,event,0.2182,alias,event_word
+context,FP,spurious,B16,pilot,run2,arrow,"navigate to new page, push current page onto stack",CPP,Current Page = Previous Page,node,0.6695,none,
+context,FP,spurious,B16,pilot,run2,arrow,"navigate to new page, push current page onto stack",(previous page exists),previous page exists,event,0.5609,none,
+context,FP,alias-contradicted,B16,pilot,run2,arrow,"click Back, returns to first page",BBD,“Back” Button Disabled,node,0.6399,alias,synonym
+context,FN,synonym,B16,pilot,run2,arrow,"click Back, returns to first page",CPP,Current Page = Previous Page,node,0.5585,alias,synonym
+context,FP,alias-contradicted,B16,pilot,run2,arrow,"click Back, returns to first page",(previous page exists),previous page exists,event,0.6195,alias,synonym
+context,FP,alias-contradicted,B16,pilot,run2,arrow,"click Back, two or more pages still remain",DEC,Previous page exists?,node,0.677,alias,synonym
+context,FN,synonym,B16,pilot,run2,arrow,"click Back, two or more pages still remain",CPP,Current Page = Previous Page,node,0.5441,alias,synonym
+context,FP,alias-contradicted,B16,pilot,run2,arrow,"click Back, two or more pages still remain",(previous page exists),previous page exists,event,0.677,alias,synonym
+context,FP,alias-contradicted,B16,pilot,run2,arrow,"click Back, exactly one page remains",DEC,Previous page exists?,node,0.6936,alias,synonym
+context,FN,synonym,B16,pilot,run2,arrow,"click Back, exactly one page remains",CPP,Current Page = Previous Page,node,0.5473,alias,synonym
+context,FP,alias-contradicted,B16,pilot,run2,arrow,"click Back, exactly one page remains",(previous page exists),previous page exists,event,0.6936,alias,synonym
+context,FN,event_word,B16,pilot,run3,node,Back Click Yields No Action,(do nothing),do nothing,event,0.1539,alias,event_word
+context,FP,spurious,B16,pilot,run3,arrow,navigate to new page,CPP,Current Page = Previous Page,node,0.7035,none,
+context,FP,spurious,B16,pilot,run3,arrow,navigate to new page,(previous page exists),previous page exists,event,0.6074,none,
+context,FP,alias-contradicted,B16,pilot,run3,arrow,click Back (previous page still remains),DEC,Previous page exists?,node,0.7202,alias,synonym
+context,FN,synonym,B16,pilot,run3,arrow,click Back (previous page still remains),CPP,Current Page = Previous Page,node,0.642,alias,synonym
+context,FP,alias-contradicted,B16,pilot,run3,arrow,click Back (previous page still remains),(previous page exists),previous page exists,event,0.7202,alias,synonym
+context,FP,alias-contradicted,B16,pilot,run3,arrow,click Back (stack becomes empty),BBC,“Back” Button Clickable,node,0.6422,alias,synonym
+context,FN,synonym,B16,pilot,run3,arrow,click Back (stack becomes empty),CPP,Current Page = Previous Page,node,0.337,alias,synonym
+context,FP,spurious,B16,pilot,run3,arrow,Back shown disabled but visible,BBD,“Back” Button Disabled,node,0.7505,none,
+context,FP,spurious,B19,pilot,run1,node,History Stacks Empty,KHSU,Keeping History Stack Unchanged,node,0.6765,none,
+context,FN,context,B19,pilot,run2,node,Page Displayed,BR,Browser,node,0.3547,alias,context
+context,FP,spurious,B19,pilot,run2,node,Stacks State?,KHSU,Keeping History Stack Unchanged,node,0.4246,none,
+context,FP,spurious,B19,pilot,run2,node,Press Reload,DCPA,Downloading Current Page Again,node,0.3737,none,
+context,FP,spurious,B19,pilot,run2,node,Page Redisplayed,DCPA,Downloading Current Page Again,node,0.6408,none,
+context,FP,spurious,B19,pilot,run3,node,History Stacks Empty,KHSU,Keeping History Stack Unchanged,node,0.6765,none,
+context,FP,spurious,B19,pilot,run3,node,History Stacks Populated,KHSU,Keeping History Stack Unchanged,node,0.7655,none,
+context,FP,spurious,B19,pilot,run3,node,Reloaded Page Displayed,DCPA,Downloading Current Page Again,node,0.6005,none,
+context,FP,alias-contradicted,B20,pilot,run1,node,Download Document,(click File Open),click File Open,event,0.4817,alias,synonym
+context,FP,spurious,B20,pilot,run1,node,Document Becomes Current,DLC,Displaying the Last “current” Document,node,0.6075,none,
+context,FP,alias-contradicted,B20,pilot,run2,node,Download Document,(click File Open),click File Open,event,0.4817,alias,synonym
+context,FP,override-matched,B20,pilot,run2,node,Document Is Current,DLC,Displaying the Last “current” Document,node,0.6285,override,context
+context,FP,alias-contradicted,B20,pilot,run3,node,Download Document,(click File Open),click File Open,event,0.4817,alias,synonym
+context,FP,spurious,B20,pilot,run3,node,Document Becomes Current,DDC,Document of the URL Downloaded and Displayed as “current”,node,0.5407,none,
+context,FP,spurious,B20,pilot,run3,node,Back Button Pressed,DLC,Displaying the Last “current” Document,node,0.2805,none,
+context,FP,spurious,B23,pilot,run1,node,Anchor Clicked,CCE,Content Click Enabled,node,0.5278,none,
+context,FP,alias-contradicted,B23,pilot,run1,node,New Document Becomes Current,PCB,Pushing “current” Document into the “Back” Stack,node,0.5284,alias,context
+context,FN,context,B23,pilot,run1,node,New Document Becomes Current,DFT,Document of the “Forward” Stack’s Top Displayed as “current”,node,0.4835,alias,context
+context,FP,spurious,B23,pilot,run1,arrow,click on anchor,DEC1,Anchor content?,node,0.6537,none,
+context,FP,spurious,B23,pilot,run2,node,Click On Anchor,DEC1,Anchor content?,node,0.6537,none,
+context,FP,alias-contradicted,B23,pilot,run2,node,New Document Becomes Current Document,PCB,Pushing “current” Document into the “Back” Stack,node,0.537,alias,context
+context,FN,context,B23,pilot,run2,node,New Document Becomes Current Document,DFT,Document of the “Forward” Stack’s Top Displayed as “current”,node,0.4634,alias,context
+context,FP,spurious,B23,pilot,run3,node,Anchor Clicked,CCE,Content Click Enabled,node,0.5278,none,
+context,FP,alias-contradicted,B23,pilot,run3,node,Current Document Updated,PCB,Pushing “current” Document into the “Back” Stack,node,0.529,alias,context
+context,FN,context,B23,pilot,run3,node,Current Document Updated,DFT,Document of the “Forward” Stack’s Top Displayed as “current”,node,0.4457,alias,context
